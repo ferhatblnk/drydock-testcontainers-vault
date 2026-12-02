@@ -2,11 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.3] - 2026-12-02
+
+### Deprecated
+
+- The package is deprecated in favour of the official [`Testcontainers.Vault`](https://www.nuget.org/packages/Testcontainers.Vault), released with Testcontainers for .NET 4.17.0. It keeps working but gets no new features. The README explains how to move.
 
 ### Changed
 
-- README: note that an official `Testcontainers.Vault` module has been merged into Testcontainers for .NET and will ship with its next release. No code changes.
+- README: deprecation notice and a guide for moving to `Testcontainers.Vault`. No code changes.
 
 ## [0.1.2] - 2026-10-08
 

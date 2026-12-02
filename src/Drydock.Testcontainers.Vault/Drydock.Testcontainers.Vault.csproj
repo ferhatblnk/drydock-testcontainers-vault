@@ -9,7 +9,7 @@
   <PropertyGroup>
     <PackageId>Drydock.Testcontainers.Vault</PackageId>
     <Title>Drydock: Vault module for Testcontainers for .NET</Title>
-    <Description>Community module for Testcontainers for .NET that starts a real HashiCorp Vault or OpenBao dev server for integration tests: known root token, health-based readiness, ordered init commands that fail fast.</Description>
+    <Description>Deprecated: use the official Testcontainers.Vault package instead. Community module for Testcontainers for .NET that starts a real HashiCorp Vault or OpenBao dev server for integration tests: known root token, health-based readiness, ordered init commands that fail fast.</Description>
     <Authors>ferhatblnk</Authors>
     <Copyright>Copyright (c) 2026 ferhatblnk</Copyright>
     <PackageTags>testcontainers;vault;hashicorp-vault;openbao;secrets;docker;integration-testing;testing</PackageTags>
