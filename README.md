@@ -5,8 +5,8 @@
 [![CI](https://github.com/ferhatblnk/drydock-testcontainers-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/ferhatblnk/drydock-testcontainers-vault/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/Drydock.Testcontainers.Vault.svg)](https://www.nuget.org/packages/Drydock.Testcontainers.Vault)
 
-> [!NOTE]
-> An official Vault module for .NET has been merged into Testcontainers for .NET ([testcontainers/testcontainers-dotnet#1801](https://github.com/testcontainers/testcontainers-dotnet/pull/1801)), contributed from this package. It will ship as `Testcontainers.Vault` with the next Testcontainers for .NET release. Until then, keep using this package. Once the official package is published, this README will explain how to move to it.
+> [!WARNING]
+> **This package is deprecated.** Its Vault module is now part of Testcontainers for .NET as the official [`Testcontainers.Vault`](https://www.nuget.org/packages/Testcontainers.Vault) package, released with Testcontainers 4.17.0 ([testcontainers/testcontainers-dotnet#1801](https://github.com/testcontainers/testcontainers-dotnet/pull/1801)). New projects should use the official package. See [Moving to Testcontainers.Vault](#moving-to-testcontainersvault). This package keeps working but gets no new features.
 
 A Vault module for [Testcontainers for .NET](https://dotnet.testcontainers.org). Start a real [HashiCorp Vault](https://developer.hashicorp.com/vault) or [OpenBao](https://openbao.org) server from your .NET tests with one builder call. The container is ready when `StartAsync` returns, the root token is known, and the secrets, engines and policies your test needs are already there.
 
@@ -27,6 +27,27 @@ var secret = await client.V1.Secrets.KeyValue.V2.ReadSecretAsync("orders-api", m
 ```
 
 The example reads the secret with [VaultSharp](https://github.com/rajanadar/VaultSharp). The module itself depends only on Testcontainers, so any client or plain `HttpClient` works.
+
+## Moving to Testcontainers.Vault
+
+```shell
+dotnet remove package Drydock.Testcontainers.Vault
+dotnet add package Testcontainers.Vault
+```
+
+Then change `using Drydock.Testcontainers.Vault;` to `using Testcontainers.Vault;`. The builder looks the same, but a few things behave differently:
+
+| Drydock | Testcontainers.Vault |
+| --- | --- |
+| `vault.GetRootToken()` | Removed. Use the token you passed to `WithRootToken`, or `VaultBuilder.DefaultRootToken` (`root`). |
+| The leading `vault` in an init command is optional. | Leave it out: every command is run as `vault <command>`. |
+| Init commands run as one shell script, so a here-document works. | Commands are joined with `&&`. Copy a policy file into the container with `WithResourceMapping` and run `policy write <name> <path>` instead. |
+| A failing init command throws `VaultInitCommandException`. | It throws `ExecFailedException`; the exit code and output are in `ExecResult`. |
+| A root token with a period fails in the builder. | No builder check: Vault refuses the token and the container exits. |
+| No extra Linux capability. | Requests `IPC_LOCK`, like the Vault modules in the other languages. If your CI refuses `--cap-add`, clear it with `WithCreateParameterModifier(parameters => parameters.HostConfig.CapAdd = null)`. |
+| OpenBao images work. | Targets HashiCorp Vault only. If you run OpenBao, keep using this package. |
+
+`GetBaseAddress()`, `GetConnectionString()`, `WithRootToken`, `WithInitCommand` and `VaultBuilder.VaultPort` work as before. Testcontainers.Vault ships with every Testcontainers release, so keep it on the same version as the core package and your other modules.
 
 ## Install
 
